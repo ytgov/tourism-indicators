@@ -24,6 +24,38 @@ async function loadTIPIData() {
     }
 }
 
+// Function to load Resident Perceptions of Tourism survey data (biennial survey)
+async function loadResidentPerceptionsData() {
+    try {
+        const response = await fetch('./data/tc_resident_perceptions_of_tourism.csv?' + Math.random());
+        const csvText = await response.text();
+        // Columns: survey_year, category, indicator, measure, pct (whole numbers, as published)
+        const rows = csvText.split('\n').filter(r => r.trim()).map(r => r.replace(/"/g, '').split(','));
+        const data = rows.slice(1)
+            .filter(r => r[2] === 'Tourism is good for the Yukon overall')
+            .map(r => ({ year: parseInt(r[0]), value: parseInt(r[4]) }))
+            .filter(r => !isNaN(r.year) && !isNaN(r.value))
+            .sort((a, b) => a.year - b.year);
+        const latest = data[data.length - 1];
+        const prev = data[data.length - 2];
+        // Change is in percentage points vs. the previous survey wave, not y/y
+        const ptsChange = prev ? latest.value - prev.value : 0;
+        return {
+            monthYear: latest.year.toString(),
+            ytdTotal: latest.value,
+            ytdPercentageChange: ptsChange,
+            changeLabel: prev
+                ? `${ptsChange < 0 ? '-' : '+'}${Math.abs(ptsChange)} ${Math.abs(ptsChange) === 1 ? 'pt' : 'pts'} vs ${prev.year}`
+                : '',
+            target: 80, // Yukon Tourism Development Strategy goal: 80% of Yukoners positive about tourism
+            yearlyData: data.map(d => ({ year: d.year, value: d.value }))
+        };
+    } catch (error) {
+        console.error('Error loading Resident Perceptions data:', error);
+        return null;
+    }
+}
+
 // Function to load and parse CSV data
 async function loadAirportData() {
     try {
@@ -734,6 +766,9 @@ function updateKPIContent(containerId, data, title) {
         subheading = 'Composite measure of tourism-related economic activity';
     } else if (title === 'Estimated visitors') {
         subheading = 'Total visitors to the Yukon';
+    } else if (title === 'Resident perceptions') {
+        formattedTotal = `${data.ytdTotal}%`;
+        subheading = `Yukoners who agree tourism is good for the Yukon overall.`;
     } else if (title === 'Hotel occupancy rate') {
         formattedTotal = formatPercentage(data.ytdTotal);
         subheading = 'Average room occupancy rate';
@@ -785,7 +820,7 @@ function updateKPIContent(containerId, data, title) {
                 data.ytdPercentageChange <= -1 ? 'negative' : 'neutral'
             }" ${title === 'Economic overview' ? 'style="display:none"' : ''}>
                 ${createArrowSvg(data.ytdPercentageChange)}
-                ${data.ytdPercentageChange < 0 ? '-' : ''}${Math.abs(data.ytdPercentageChange).toFixed(1)}% y/y
+                ${data.changeLabel || `${data.ytdPercentageChange < 0 ? '-' : ''}${Math.abs(data.ytdPercentageChange).toFixed(1)}% y/y`}
             </div>
         `;
     }
@@ -796,7 +831,7 @@ function createKPIChart(containerId, data, ytdPercentageChange) {
     let color;
     if (ytdPercentageChange > -1 && ytdPercentageChange < 1) {
         color = '#6c757d';  // Dark grey for neutral changes
-    } else if (ytdPercentageChange > 1) {
+    } else if (ytdPercentageChange >= 1) {
         color = '#0f6723';  // Green for positive changes
     } else {
         color = '#a42330';  // Red for negative changes
@@ -854,11 +889,11 @@ function createKPIChart(containerId, data, ytdPercentageChange) {
     });
 }
 
-function createYearlyKPIChart(containerId, data, ytdPercentageChange) {
+function createYearlyKPIChart(containerId, data, ytdPercentageChange, yMin = 0) {
     let color;
     if (ytdPercentageChange > -1 && ytdPercentageChange < 1) {
         color = '#6c757d';
-    } else if (ytdPercentageChange > 1) {
+    } else if (ytdPercentageChange >= 1) {
         color = '#0f6723';
     } else {
         color = '#a42330';
@@ -883,11 +918,12 @@ function createYearlyKPIChart(containerId, data, ytdPercentageChange) {
         title: null,
         credits: { enabled: false },
         xAxis: { visible: false },
-        yAxis: { visible: false, min: 0 },
+        yAxis: { visible: false, min: yMin, startOnTick: false },
         legend: { enabled: false },
         tooltip: { enabled: false },
         plotOptions: {
             area: {
+                threshold: yMin,
                 marker: { enabled: false },
                 lineWidth: 2,
                 states: { hover: { enabled: false } },
@@ -983,7 +1019,8 @@ document.addEventListener('DOMContentLoaded', async function () {
         strRevPARData,
         scAccommodationEmployment,
         scRestaurantSales,
-        consumerConfidence
+        consumerConfidence,
+        residentPerceptionsData
     ] = await Promise.all([
         loadTIPIData(),
         loadEstimatedVisitorsData(),
@@ -999,7 +1036,8 @@ document.addEventListener('DOMContentLoaded', async function () {
         loadSTRRevPARData(),
         loadAccommodationEmployment(),
         loadRestaurantSales(),
-        loadConsumerConfidence()
+        loadConsumerConfidence(),
+        loadResidentPerceptionsData()
     ]);
 
     if (tipiData) {
@@ -1025,6 +1063,11 @@ document.addEventListener('DOMContentLoaded', async function () {
     if (vspendData) {
         updateKPIContent('indicator6-content', vspendData, 'Visitor spending');
         createKPIChart('indicator6-chart', vspendData.monthlyData, vspendData.ytdPercentageChange);
+    }
+    if (residentPerceptionsData) {
+        updateKPIContent('indicator7-content', residentPerceptionsData, 'Resident perceptions');
+        createYearlyKPIChart('indicator7-chart', residentPerceptionsData.yearlyData,
+            residentPerceptionsData.ytdPercentageChange, 60); // y-axis starts at 60% so the 91–94% range isn't flat
     }
 
     if (occupancyData) updateKPIContent('additional1-content', occupancyData, 'Hotel occupancy rate');

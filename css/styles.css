@@ -611,3 +611,44 @@ a:hover {
 .container h2 a:visited {
     color: purple;
 }
+/* Resident perceptions: highlights styled after the 2021 survey report */
+.rp-highlights {
+    max-width: 760px;
+    margin: 1rem auto 0;
+}
+
+.rp-highlight {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.rp-highlight-icon {
+    flex: 0 0 140px;
+    text-align: center;
+}
+
+.rp-highlight-icon img {
+    height: auto;
+}
+
+.rp-highlight-text h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.rp-highlight-text p {
+    margin-bottom: 0.3rem;
+}
+
+.rp-pct {
+    color: #538135;
+    font-weight: 700;
+}
+
+@media (max-width: 576px) {
+    .rp-highlight-icon {
+        flex-basis: 80px;
+    }
+}
