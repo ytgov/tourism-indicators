@@ -4,38 +4,38 @@ timestamp,process,Action,Dataset,Message
 2026-11-23 10:01:48.573000,Load,SUCCESS,statcan_exchange_rates,Loaded 1196 into statcan_exchange_rates.
 2026-11-23 09:57:44.910000,Load,SUCCESS,statcan_gas_prices,Loaded 46 into statcan_gas_prices.
 2026-11-23 10:01:51.670000,Load,SUCCESS,statcan_gdp,Loaded 26 into statcan_gdp.
-2026-11-29 02:00:02.780000,Download,FAILURE,statcan_intl_travellers_entering_canada,403 Client Error: Forbidden for url: https://www150.statcan.gc.ca/t1/tbl1/en/dtl!downloadDbLoadingData.action?pid=2410005301&latestN=0&startDate=20230101&endDate=21000101&csvLocale=en&selectedMembers=%5B%5B285%2C287%2C288%2C289%2C290%2C292%2C293%2C294%5D%2C%5B%5D%2C%5B%5D%5D&checkedLevels=1D1%2C1D2%2C1D3%2C1D4%2C1D5%2C1D6%2C2D1%2C2D2
+2026-12-06 02:00:01.757000,Download,FAILURE,statcan_intl_travellers_entering_canada,403 Client Error: Forbidden for url: https://www150.statcan.gc.ca/t1/tbl1/en/dtl!downloadDbLoadingData.action?pid=2410005301&latestN=0&startDate=20230101&endDate=21000101&csvLocale=en&selectedMembers=%5B%5B285%2C287%2C288%2C289%2C290%2C292%2C293%2C294%5D%2C%5B%5D%2C%5B%5D%5D&checkedLevels=1D1%2C1D2%2C1D3%2C1D4%2C1D5%2C1D6%2C2D1%2C2D2
 2026-11-23 09:57:56.937000,Load,SUCCESS,statcan_restaurant_spending,Loaded 616 into statcan_restaurant_spending.
 2026-11-23 09:57:52.117000,Load,SUCCESS,statcan_retail_sales,Loaded 630 into statcan_retail_sales.
 2026-11-23 10:01:42.897000,Load,SUCCESS,statcan_tourism_business_count,Loaded 215 into statcan_tourism_business_count.
 2026-11-23 10:01:24.853000,Load,SUCCESS,statcan_vehicle_arrivals,Loaded 89973 into statcan_vehicle_arrivals.
 2026-11-23 09:58:06.923000,Load,SUCCESS,statcan_visitor_origin,Loaded 3230 into statcan_visitor_origin.
-2026-11-29 02:01:15.767000,Load,SUCCESS,tdc_lasr_spending_details,Loaded 29140 successfully into tdc_lasr_spending_details.
-2026-11-29 02:02:25.010000,Export,SUCCESS,vw_bc_vehicle_arrivals_by_license_plate,Exported to ./export_data/vw_bc_vehicle_arrivals_by_license_plate.csv
-2026-11-29 02:02:20.267000,Export,SUCCESS,vw_bc_yearly_border_crossings_by_continent,Exported to ./export_data/vw_bc_yearly_border_crossings_by_continent.csv
-2026-11-29 02:02:24.583000,Export,SUCCESS,vw_bc_yearly_border_crossings_by_country_of_origin,Exported to ./export_data/vw_bc_yearly_border_crossings_by_country_of_origin.csv
-2026-11-29 02:02:17.317000,Export,SUCCESS,vw_bc_yearly_border_crossings_by_location,Exported to ./export_data/vw_bc_yearly_border_crossings_by_location.csv
-2026-11-29 02:02:20.040000,Export,SUCCESS,vw_bc_yearly_border_crossings_by_origin,Exported to ./export_data/vw_bc_yearly_border_crossings_by_origin.csv
-2026-11-29 02:02:19.837000,Export,SUCCESS,vw_bc_yearly_border_crossings_by_traveller_type,Exported to ./export_data/vw_bc_yearly_border_crossings_by_traveller_type.csv
-2026-11-29 02:02:24.667000,Export,SUCCESS,vw_bc_yearly_border_crossings_by_us_can_overseas,Exported to ./export_data/vw_bc_yearly_border_crossings_by_us_can_overseas.csv
-2026-11-29 02:02:24.433000,Export,SUCCESS,vw_bc_yearly_border_crossings_by_vehicle_type,Exported to ./export_data/vw_bc_yearly_border_crossings_by_vehicle_type.csv
-2026-11-23 10:03:39.843000,Export,SUCCESS,vw_etl_data_status,Exported to ./export_data/vw_etl_data_status.csv
-2026-11-29 02:02:17.440000,Export,SUCCESS,vw_gdp_stats,Exported to ./export_data/vw_gdp_stats.csv
-2026-11-29 02:02:17.560000,Export,SUCCESS,vw_kpi_air_arrivals_ytd_summary,Exported to ./export_data/vw_kpi_air_arrivals_ytd_summary.csv
-2026-11-29 02:02:17.657000,Export,SUCCESS,vw_kpi_cbre_avg_daily_room_rate_ytd_summary,Exported to ./export_data/vw_kpi_cbre_avg_daily_room_rate_ytd_summary.csv
-2026-11-29 02:02:17.730000,Export,SUCCESS,vw_kpi_cbre_occupancy_rate_ytd_summary,Exported to ./export_data/vw_kpi_cbre_occupancy_rate_ytd_summary.csv
-2026-11-29 02:02:17.800000,Export,SUCCESS,vw_kpi_cbre_revpar_ytd_summary,Exported to ./export_data/vw_kpi_cbre_revpar_ytd_summary.csv
-2026-11-29 02:02:25.153000,Export,SUCCESS,vw_kpi_economic_accommodation_and_food_employment,Exported to ./export_data/vw_kpi_economic_accommodation_and_food_employment.csv
-2026-11-29 02:02:25.410000,Export,SUCCESS,vw_kpi_economic_restaurant_spending,Exported to ./export_data/vw_kpi_economic_restaurant_spending.csv
-2026-11-29 02:02:25.537000,Export,SUCCESS,vw_kpi_economic_retail_spending,Exported to ./export_data/vw_kpi_economic_retail_spending.csv
-2026-11-29 02:02:18.317000,Export,SUCCESS,vw_kpi_intl_travellers_entering_canada_ytd_summary,Exported to ./export_data/vw_kpi_intl_travellers_entering_canada_ytd_summary.csv
-2026-11-29 02:02:18.480000,Export,SUCCESS,vw_kpi_str_adr_ytd_summary,Exported to ./export_data/vw_kpi_str_adr_ytd_summary.csv
-2026-11-29 02:02:18.553000,Export,SUCCESS,vw_kpi_str_available_listings_ytd_summary,Exported to ./export_data/vw_kpi_str_available_listings_ytd_summary.csv
-2026-11-29 02:02:18.637000,Export,SUCCESS,vw_kpi_str_occupancy_ytd_summary,Exported to ./export_data/vw_kpi_str_occupancy_ytd_summary.csv
-2026-11-23 10:04:07.167000,Export,SUCCESS,vw_kpi_str_rev_ytd_summary,Exported to ./export_data/vw_kpi_str_rev_ytd_summary.csv
-2026-11-29 02:02:18.710000,Export,SUCCESS,vw_kpi_str_revpar_ytd_summary,Exported to ./export_data/vw_kpi_str_revpar_ytd_summary.csv
-2026-11-29 02:02:19.140000,Export,SUCCESS,vw_kpi_tc_revenue_estimates_revised,Exported to ./export_data/vw_kpi_tc_revenue_estimates_revised.csv
-2026-11-23 10:04:16.957000,Export,SUCCESS,vw_kpi_tc_vis_estimates_ytd_summary,Exported to ./export_data/vw_kpi_tc_vis_estimates_ytd_summary.csv
-2026-11-23 10:04:18.223000,Export,SUCCESS,vw_tc_vis_estimates_by_month_2026,Exported to ./export_data/vw_tc_vis_estimates_by_month_2026.csv
-2026-11-29 02:02:25.587000,Export,SUCCESS,vw_ybs_tourism_revenue_and_gdp,Exported to ./export_data/vw_ybs_tourism_revenue_and_gdp.csv
-2026-11-29 02:02:25.717000,Export,SUCCESS,ybs_gdp_percentage,Exported to ./export_data/ybs_gdp_percentage.csv
+2026-12-06 02:01:15.783000,Load,SUCCESS,tdc_lasr_spending_details,Loaded 29140 successfully into tdc_lasr_spending_details.
+2026-12-06 02:02:25.043000,Export,SUCCESS,vw_bc_vehicle_arrivals_by_license_plate,Exported to ./export_data/vw_bc_vehicle_arrivals_by_license_plate.csv
+2026-12-06 02:02:19.840000,Export,SUCCESS,vw_bc_yearly_border_crossings_by_continent,Exported to ./export_data/vw_bc_yearly_border_crossings_by_continent.csv
+2026-12-06 02:02:23.777000,Export,SUCCESS,vw_bc_yearly_border_crossings_by_country_of_origin,Exported to ./export_data/vw_bc_yearly_border_crossings_by_country_of_origin.csv
+2026-12-06 02:02:12.403000,Export,SUCCESS,vw_bc_yearly_border_crossings_by_location,Exported to ./export_data/vw_bc_yearly_border_crossings_by_location.csv
+2026-12-06 02:02:18.577000,Export,SUCCESS,vw_bc_yearly_border_crossings_by_origin,Exported to ./export_data/vw_bc_yearly_border_crossings_by_origin.csv
+2026-12-06 02:02:18.360000,Export,SUCCESS,vw_bc_yearly_border_crossings_by_traveller_type,Exported to ./export_data/vw_bc_yearly_border_crossings_by_traveller_type.csv
+2026-12-06 02:02:23.883000,Export,SUCCESS,vw_bc_yearly_border_crossings_by_us_can_overseas,Exported to ./export_data/vw_bc_yearly_border_crossings_by_us_can_overseas.csv
+2026-12-06 02:02:23.527000,Export,SUCCESS,vw_bc_yearly_border_crossings_by_vehicle_type,Exported to ./export_data/vw_bc_yearly_border_crossings_by_vehicle_type.csv
+2026-11-29 02:02:25.857000,Export,SUCCESS,vw_etl_data_status,Exported to ./export_data/vw_etl_data_status.csv
+2026-12-06 02:02:12.877000,Export,SUCCESS,vw_gdp_stats,Exported to ./export_data/vw_gdp_stats.csv
+2026-12-06 02:02:13.847000,Export,SUCCESS,vw_kpi_air_arrivals_ytd_summary,Exported to ./export_data/vw_kpi_air_arrivals_ytd_summary.csv
+2026-12-06 02:02:14.103000,Export,SUCCESS,vw_kpi_cbre_avg_daily_room_rate_ytd_summary,Exported to ./export_data/vw_kpi_cbre_avg_daily_room_rate_ytd_summary.csv
+2026-12-06 02:02:14.197000,Export,SUCCESS,vw_kpi_cbre_occupancy_rate_ytd_summary,Exported to ./export_data/vw_kpi_cbre_occupancy_rate_ytd_summary.csv
+2026-12-06 02:02:14.297000,Export,SUCCESS,vw_kpi_cbre_revpar_ytd_summary,Exported to ./export_data/vw_kpi_cbre_revpar_ytd_summary.csv
+2026-12-06 02:02:25.280000,Export,SUCCESS,vw_kpi_economic_accommodation_and_food_employment,Exported to ./export_data/vw_kpi_economic_accommodation_and_food_employment.csv
+2026-12-06 02:02:25.577000,Export,SUCCESS,vw_kpi_economic_restaurant_spending,Exported to ./export_data/vw_kpi_economic_restaurant_spending.csv
+2026-12-06 02:02:25.737000,Export,SUCCESS,vw_kpi_economic_retail_spending,Exported to ./export_data/vw_kpi_economic_retail_spending.csv
+2026-12-06 02:02:15.443000,Export,SUCCESS,vw_kpi_intl_travellers_entering_canada_ytd_summary,Exported to ./export_data/vw_kpi_intl_travellers_entering_canada_ytd_summary.csv
+2026-12-06 02:02:15.640000,Export,SUCCESS,vw_kpi_str_adr_ytd_summary,Exported to ./export_data/vw_kpi_str_adr_ytd_summary.csv
+2026-12-06 02:02:15.760000,Export,SUCCESS,vw_kpi_str_available_listings_ytd_summary,Exported to ./export_data/vw_kpi_str_available_listings_ytd_summary.csv
+2026-12-06 02:02:15.840000,Export,SUCCESS,vw_kpi_str_occupancy_ytd_summary,Exported to ./export_data/vw_kpi_str_occupancy_ytd_summary.csv
+2026-11-29 02:02:59.767000,Export,SUCCESS,vw_kpi_str_rev_ytd_summary,Exported to ./export_data/vw_kpi_str_rev_ytd_summary.csv
+2026-12-06 02:02:15.923000,Export,SUCCESS,vw_kpi_str_revpar_ytd_summary,Exported to ./export_data/vw_kpi_str_revpar_ytd_summary.csv
+2026-12-06 02:02:16.457000,Export,SUCCESS,vw_kpi_tc_revenue_estimates_revised,Exported to ./export_data/vw_kpi_tc_revenue_estimates_revised.csv
+2026-11-29 02:03:13.890000,Export,SUCCESS,vw_kpi_tc_vis_estimates_ytd_summary,Exported to ./export_data/vw_kpi_tc_vis_estimates_ytd_summary.csv
+2026-11-29 02:03:15.677000,Export,SUCCESS,vw_tc_vis_estimates_by_month_2026,Exported to ./export_data/vw_tc_vis_estimates_by_month_2026.csv
+2026-12-06 02:02:25.787000,Export,SUCCESS,vw_ybs_tourism_revenue_and_gdp,Exported to ./export_data/vw_ybs_tourism_revenue_and_gdp.csv
+2026-12-06 02:02:25.870000,Export,SUCCESS,ybs_gdp_percentage,Exported to ./export_data/ybs_gdp_percentage.csv
